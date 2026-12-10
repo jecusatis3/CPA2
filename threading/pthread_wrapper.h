@@ -46,7 +46,7 @@ public:
         auto it = thread_id_to_span_id.find(tid);
         if (it != thread_id_to_span_id.end()) {
             span_id = it->second;
-            // remove from map because
+            // we got the end parent for this async operation from the map, so this thread's map entry can be deleted now
             thread_id_to_span_id.erase(tid);
             span_id_mutex.unlock();
             // value will either be OpenTelemetry invalid span or actual end parent; either way, set the end parent (if not equal to parent)
